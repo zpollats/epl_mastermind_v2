@@ -21,3 +21,16 @@ practice/
 # SQLMesh
 sqlmesh/.cache/
 sqlmesh/logs/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log 
+*.tfvars
+backend.hcl
+override.tf
+override.tf.json
+*_override.tf 
+*_override_tf.json

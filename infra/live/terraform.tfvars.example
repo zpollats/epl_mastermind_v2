@@ -1,0 +1,2 @@
+# Copy to terraform.tfvars (gitignored). Terraform loads terraform.tfvars automatically.
+budget_alert_email = "TODO"

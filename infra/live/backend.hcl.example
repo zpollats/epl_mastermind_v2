@@ -1,0 +1,2 @@
+# Copy to backend.hcl (gitignored) and fill in the output of `terraform output state_bucket` from bootstrap/.
+bucket = "TODO"

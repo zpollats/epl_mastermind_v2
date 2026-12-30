@@ -1,6 +1,3 @@
-# Bootstrap root: creates ONLY the S3 bucket that stores the live/ stack's state.
-# This root's own state stays LOCAL (no backend block on purpose). Why: write it in BOOTSTRAP.md.
-
 terraform {
   required_version = "~> 1.17.3" 
 
@@ -65,7 +62,6 @@ resource "aws_s3_bucket_public_access_block" "tf_state" {
   block_public_policy     = true
   ignore_public_acls      = true
   restrict_public_buckets = true
-  # QUESTION: one sentence each in BOOTSTRAP.md: what does each of these four block?
 }
 
 # -----------------------------------------------------------------------------

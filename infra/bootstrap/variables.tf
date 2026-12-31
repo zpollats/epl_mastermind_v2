@@ -7,11 +7,11 @@ variable "region" {
 variable "project" {
   description = "Project name. Used throughout infrastructure build for naming conventions."
   type        = string
-  default     = "epl-mastermind" 
+  default     = "epl-mastermind"
 
   # 1. Length, allowed characters, and start/end rules
   validation {
     condition     = can(regex("^[a-z0-9][a-z0-9-]{1,40}[a-z0-9]$", var.project))
-    error_message = "Project name must be 1-40 characters long, contain only lowercase letters, numbers, or hyphens, and start/end with a letter or number."
+    error_message = "Project name must be 3-42 characters long, contain only lowercase letters, numbers, or hyphens, and start/end with a letter or number."
   }
 }

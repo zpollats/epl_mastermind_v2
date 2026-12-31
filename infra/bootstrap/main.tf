@@ -1,5 +1,5 @@
 terraform {
-  required_version = "~> 1.17" 
+  required_version = "~> 1.17"
 
   required_providers {
     aws = {
@@ -33,7 +33,7 @@ resource "aws_s3_bucket" "tf_state" {
   bucket = local.state_bucket_name
 
   lifecycle {
-    prevent_destroy = true 
+    prevent_destroy = true
   }
 }
 
@@ -50,7 +50,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "tf_state" {
 
   rule {
     apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256" 
+      sse_algorithm = "AES256"
     }
   }
 }

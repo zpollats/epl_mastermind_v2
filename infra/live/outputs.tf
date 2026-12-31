@@ -5,5 +5,5 @@ output "data_bucket_name" {
 
 output "data_bucket_arn" {
   description = "ARN of S3 data bucket."
-  value       = aws_s3_bucket.data.arn 
+  value       = aws_s3_bucket.data.arn
 }

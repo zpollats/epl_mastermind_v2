@@ -11,13 +11,7 @@ variable "project" {
 
   # 1. Length, allowed characters, and start/end rules
   validation {
-    condition     = can(regex("^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$", var.project))
-    error_message = "Bucket name must be 3–63 characters long, contain only lowercase letters, numbers, periods, or hyphens, and start/end with a letter or number."
-  }
-
-  # 2. Adjacent punctuation (.., .-, -.)
-  validation {
-    condition     = !can(regex("(\\.\\.|\\.-|-\\.)", var.project))
-    error_message = "Bucket name cannot contain adjacent periods (..) or periods next to hyphens (.- or -.)."
+    condition     = can(regex("^[a-z0-9][a-z0-9-]{1,40}[a-z0-9]$", var.project))
+    error_message = "Project name must be 1-40 characters long, contain only lowercase letters, numbers, or hyphens, and start/end with a letter or number."
   }
 }

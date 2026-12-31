@@ -1,5 +1,5 @@
 terraform {
-  required_version = "~> 1.17.3" 
+  required_version = "~> 1.17" 
 
   required_providers {
     aws = {
@@ -72,7 +72,7 @@ data "aws_iam_policy_document" "tf_state_tls_only" {
     sid       = "DenyInsecureTransport"
     effect    = "Deny"
     actions   = ["s3:*"]
-    resources = [aws_s3_bucket.tf_state.arn, "${aws_s3_bucket.tf_state.arn}/*"] # the bucket ARN AND "<bucket ARN>/*". QUESTION: why both?
+    resources = [aws_s3_bucket.tf_state.arn, "${aws_s3_bucket.tf_state.arn}/*"] # bucket-level actions + object-level actions
 
     principals {
       type        = "*"

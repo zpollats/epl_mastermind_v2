@@ -1,12 +1,16 @@
+locals {
+  budget_name = "Monthly Cost Budget"
+}
+
 import {
   to = aws_budgets_budget.monthly
-  id = data.aws_caller_identity.current.account_id 
+  id = "${data.aws_caller_identity.current.account_id}:${local.budget_name}"
 }
 
 resource "aws_budgets_budget" "monthly" {
-  name         = "Monthly Cost Budget"
+  name         = local.budget_name
   budget_type  = "COST"
-  limit_amount = "${var.monthly_budget_usd}"
+  limit_amount = tostring(var.monthly_budget_usd)
   limit_unit   = "USD"
   time_unit    = "MONTHLY"
 

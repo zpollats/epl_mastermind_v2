@@ -1,16 +1,22 @@
 # Infrastructure bootstrap
 
-This folder contains all infrastructure as code files using Terraform. The folder has two main sub-directories: bootstrap and live. Bootstrap handles the initial Terraform set up and the creation of a local state file. Live handles the data that will be ingested during an actual pipeline run. 
+This folder contains all infrastructure as code files using Terraform. The folder has two main sub-directories: bootstrap and live. Bootstrap handles the initial Terraform set up and the creation of a local state file. Live holds all the infrastructure apart from the state bucket. 
 
 ## Manual steps (before Terraform existed)
 
 Before any Terraform IaC was set up, I created a new Identity Center within AWS as the root user. New administrator group created with a new user assigned into this group. I also created a monthly budget with 3 alerts.
 
+## Local CLI Access
+
+- `aws configure sso`
+- `export AWS_PROFILE=epl-admin`
+- `aws sso login`.
+
 ## The state bootstrap
 
-- 'bootstrap/' uses local for state to prevent a permanently lost state for the IaC initial set up. 'live/' uses S3 because all the data ingested during pipeline runs will use S3 for storage.
-- If `bootstrap/terraform.tfstate` is lost, a simple import will restore it.
-- The state bucket has prevent_destroy = true, so that a 'terraform destroy' will not delete any state information.
+- 'bootstrap/' uses local for state because a bucket does not exist yet. 'live/' uses S3 because remote state is durable (versioned), locked (two applies cannot run at once), and shared (CI can read it as the project progresses).
+- If `bootstrap/terraform.tfstate` is lost, a simple import will restore it because the bucket name is deterministic (project + account ID).
+- The state bucket has prevent_destroy = true, so that any plan that intends to destroy the bucket will be refuesed at the plan stage.
 - block_public_acls prevents PUT calls fail if the specified ACL allows public access. block_public_policy prevents S3 PUT calls if the specified bucket policy allows public access. ignore_public_acls causes S3 to ignore any public ACLs. restrict_public_buckets allows only the bucket owner and AWS services access to the bucket if it has a public policy.
 
 ## How to run

@@ -60,3 +60,31 @@ resource "aws_s3_bucket_lifecycle_configuration" "data" {
 
   depends_on = [aws_s3_bucket_versioning.data]
 }
+
+# -----------------------------------------------------------------------------
+# deny any request to this bucket that isn't over TLS.
+
+data "aws_iam_policy_document" "data_tls_only" {
+  statement {
+    sid       = "DenyInsecureTransport"
+    effect    = "Deny"
+    actions   = ["s3:*"]
+    resources = [aws_s3_bucket.data.arn, "${aws_s3_bucket.data.arn}/*"] # bucket-level actions + object-level actions
+
+    principals {
+      type        = "*"
+      identifiers = ["*"]
+    }
+
+    condition {
+      test     = "Bool"
+      variable = "aws:SecureTransport"
+      values   = ["false"]
+    }
+  }
+}
+
+resource "aws_s3_bucket_policy" "data" {
+  bucket = aws_s3_bucket.data.id
+  policy = data.aws_iam_policy_document.data_tls_only.json
+}

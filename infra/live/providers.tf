@@ -1,5 +1,5 @@
 terraform {
-  required_version = "~> 1.17.3" # same pin as bootstrap/
+  required_version = "~> 1.17" # same pin as bootstrap/
 
   required_providers {
     aws = {

@@ -37,4 +37,8 @@ resource "aws_budgets_budget" "monthly" {
     notification_type          = "FORECASTED"
     subscriber_email_addresses = [var.budget_alert_email]
   }
+
+  lifecycle {
+    ignore_changes = [metrics] # set by the console's newer budget API; leave AWS's values alone
+  }
 }
